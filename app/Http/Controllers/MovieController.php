@@ -8,24 +8,24 @@ use Illuminate\Http\Request;
 
 class MovieController extends Controller
 {
-    public function index(){
+    public function Mindex(){
         $movies = Movie::all();//select * from contacts
         return view('movie.index', compact('movies'));
     }
     
-    public function create(){
+    public function Mcreate(){
         $movies = Movie::all();//select * from contacts
         return view('movie.create', compact('movies'));
     }
     
-    public function details(int $id){
+    public function Mdetails(int $id){
         $movie = Movie::find($id);
         return view('movie.details',compact('movie'));
     }
     public function store(Request $request)
     {
         // Validate the submitted form
-        $validated = $request->validate([
+        $request->validate([
             'movie_name' => 'required|string|max:255',
             'movie_cost' => 'nullable|numeric|min:0',
             'description' => 'required|string',
@@ -51,10 +51,10 @@ class MovieController extends Controller
 
         $validated['poster'] = $posterPath;
     }
-
-    //dd($validated);
-    Movie::create($validated);
-    return redirect('index')->with('success', 'Form submitted successfully');
+    $send = $request->toArray();
+    //dd($send);
+    Movie::create($send);
+    return redirect('/')->with('success', 'Form submitted successfully');
 
     }
         

@@ -1,109 +1,174 @@
 @extends('layouts.main')
 
 @section('content')
-<div class="page-header d-flex justify-content-between align-items-center">
 
-    <div>
+<div class="container py-4">
 
-        <h2>
-            <i class="fas fa-film mr-2"></i>
-            Movies Catalogue
-        </h2>
+    <!-- Page Header -->
+    <div class="d-flex justify-content-between align-items-center
+                flex-wrap gap-3 bg-secondary text-white rounded-3
+                p-4 mb-4 shadow-sm">
 
-        <p>
-            Browse
-        </p>
+        <div>
+            <h2 class="fw-bold mb-1">
+                Movies Catalogue
+            </h2>
+
+            <p class="text-white-50 mb-0">
+                Browse
+            </p>
+        </div>
+
+        <a href={{route('Mcreate') }} class="btn btn-light fw-semibold">
+
+            <i class="fas fa-plus me-1"></i>
+
+            Add Movie
+
+        </a>
 
     </div>
 
 
-    <a href={{route('create') }} class="btn btn-light">
-
-        <i class="fas fa-plus mr-1"></i>
-
-        Add Movie
-
-    </a>
-
-</div>
-
-
-<div class="search-panel">
-
-    Search doesent work
-
-</div>
-
-
-        <!-- Movie Card -->
-<div class="row">
-    @foreach ($movies as $movie)
-        <div class="col-12 col-lg-6">
-            <div class="movie-card h-100 p-3 d-flex flex-column">
-                <div class="d-flex gap-3">
-                    <!-- Movie Poster -->
-                    <div class="movie-poster-area">
-                        <img     
-                        src="app\resources\assets\The_Matrix.png"
-                        
-                                class="card-img-top"
-                                alt="{{ $movie->movie_name }}"
-                            class="movie-poster">
-                            <img
-
->
-                    </div>
-                    <!-- Movie Information -->
-
-                    <div class="flex-grow-1" style="min-width:0;">
-
-                        <div class="mb-2">
-
-                            <span class="genre-badge">
-                                {{ $movie->genre }}
-                            </span>
-                        </div>
-                        <h5 class="movie-title">
-                                {{ $movie->movie_name }}
-                        </h5>
-                        <div class="movie-producer mb-3">
-                            Published By: {{ $movie->production_company->company_name }}
-                        </div>
-                        <div class="movie-meta mb-1">
-                            <strong>Length:</strong>
-                                {{ $movie->movie_length }} minutes
-                        </div>
-                        <div class="movie-meta mb-3">
-                            <strong>Producer:</strong>  
-                            {{ $movie->producer->producer_first_name }} {{ $movie->producer->producer_last_name }}
-
-                        </div>
-                        <span class="rating-badge">
-                           rating: to do
-                        </span>
-                    </div>
-                </div>
-
-                <!-- Actions -->
-                <div class="movie-actions mt-auto d-flex gap-2">
-
-                    <a href={{route('details', $movie->id) }} 
-                    class="btn btn-primary flex-fill">
-                        Details
-                    </a>
-                    <a href="#"
-                    class="btn btn-outline-secondary flex-fill">
-                        Edit
-                    </a>
-                    <a href="#"
-                    class="btn btn-outline-danger flex-fill">
-                        Delete
-                    </a>
-                </div>
-            </div>
+        @if (session('success'))
+        <div class="alert alert-success">
+            {{ session('success') }}
         </div>
-    @endforeach
-</div>
+    @endif
+    <!-- Search Bar -->
+    <div class="card border-0 shadow-sm mb-4">
 
+        <div class="card-body">
+
+            <div class="input-group">
+
+                <span class="input-group-text bg-light">
+                    <i class="fas fa-search"></i>
+                </span>
+
+                <input type="text"
+                       class="form-control"
+                       placeholder="Search movies...">
+
+                <button type="button" class="btn btn-dark">
+                    Search
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Movie Cards -->
+    <div class="row g-4">
+
+        @foreach ($movies as $movie)
+
+            <div class="col-12 col-lg-6">
+
+                <div class="card h-100 border-0 shadow-sm rounded-3">
+
+                    <div class="card-body d-flex flex-column p-4">
+
+                        <div class="row g-3 mb-4">
+
+                            <!-- Movie Poster -->
+                            <div class="col-4">
+
+                                <img
+                                    src="app\resources\assets\The_Matrix.png"
+                                    class="img-fluid rounded-3 shadow-sm w-100"
+                                    alt="{{ $movie->movie_name }}">
+
+                            </div>
+
+
+                            <!-- Movie Information -->
+                            <div class="col-8">
+
+                                <div class="mb-2">
+
+                                    <span class="badge rounded-pill bg-primary">
+                                        {{ $movie->genre }}
+                                    </span>
+
+                                </div>
+
+                                <h5 class="fw-bold text-break mb-2">
+                                    {{ $movie->movie_name }}
+                                </h5>
+
+                                <div class="text-muted small mb-3">
+                                    Published By: {{ $movie->production_company->company_name }}
+                                </div>
+
+                                <div class="small mb-2">
+
+                                    <strong>Length:</strong>
+
+                                    {{ $movie->movie_length }} minutes
+
+                                </div>
+
+                                <div class="small mb-3">
+
+                                    <strong>Producer:</strong>
+
+                                    {{ $movie->producer->producer_first_name }} {{ $movie->producer->producer_last_name }}
+
+                                </div>
+
+                                <span class="badge bg-warning text-dark">
+
+                                    <i class="fas fa-star me-1"></i>
+
+                                    rating: to do
+
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Actions -->
+                        <div class="mt-auto pt-3 border-top d-flex gap-2">
+
+                            <a href={{route('Mdetails', $movie->id) }}
+                               class="btn btn-primary flex-fill">
+
+                                Details
+
+                            </a>
+
+                            <a href="#"
+                               class="btn btn-outline-secondary flex-fill">
+
+                                Edit
+
+                            </a>
+
+                            <a href="#"
+                               class="btn btn-outline-danger flex-fill">
+
+                                Delete
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        @endforeach
+
+    </div>
+
+</div>
 
 @endsection
